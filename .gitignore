@@ -1,15 +1,33 @@
 # Secrets
 .env
 
+<<<<<<< HEAD
 # Environnements virtuels
 venv/
+=======
+# Environnement virtuel
+>>>>>>> origin/Kammoun
 .venv/
 
 # Python
 __pycache__/
+<<<<<<< HEAD
 *.py[cod]
 .pytest_cache/
 
+=======
+*.pyc
+.pytest_cache/
+
+# Données générées
+data/*
+!data/.gitkeep
+reports/
+*.sqlite
+*.db
+*.pdf
+
+>>>>>>> origin/Kammoun
 # Éditeur et système
 .vscode/
 .idea/

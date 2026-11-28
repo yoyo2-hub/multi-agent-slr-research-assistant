@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 agents/literature_explorer.py - AGENT 2 : Literature Explorer.
 
@@ -150,3 +151,6 @@ if __name__ == "__main__":
     print(f"{len(queries)} requetes generees :\n")
     for query in queries:
         print(f"  [{query['purpose']:<8}] {query['text']}")
+=======
+
+>>>>>>> origin/Kammoun

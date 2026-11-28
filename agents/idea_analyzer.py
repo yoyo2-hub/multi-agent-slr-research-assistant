@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 """
 agents/idea_analyzer.py - AGENT 1 : Research Idea Analyzer.
 
@@ -73,3 +74,6 @@ if __name__ == "__main__":
     print(f"Idee : {example}\n")
     result = analyze_research_idea(example)
     print(json.dumps(result, indent=2, ensure_ascii=False))
+=======
+
+>>>>>>> origin/Kammoun
