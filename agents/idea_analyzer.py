@@ -1,8 +1,4 @@
-
-agents
-import agents
-
-
+"""
 agents/idea_analyzer.py - AGENT 1 : Research Idea Analyzer.
 
 Role : transformer une idee de recherche ecrite en langage libre en une fiche structuree

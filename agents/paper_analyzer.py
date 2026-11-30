@@ -1,5 +1,5 @@
 
-<<<<<<< HEAD
+
 """
 agents/paper_analyzer.py - AGENT 3 : Scientific Paper Analyzer.
 
@@ -217,5 +217,4 @@ if __name__ == "__main__":
     finally:
         retriever.close()
         store.close()
-=======
->>>>>>> origin/Kammoun
+
