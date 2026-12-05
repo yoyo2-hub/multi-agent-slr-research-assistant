@@ -14,4 +14,4 @@ def get_llm(temperature=0.0):
 
 def structured_llm(schema):
     """LLM qui renvoie directement un objet Pydantic valide."""
-    return get_llm().with_structured_output(schema, method="function_calling")
+    return get_llm().with_structured_output(schema, method="json_schema", strict=True)
