@@ -407,38 +407,107 @@ elif page == "🚀 Research Improvement":
                         render_evidence_list(item["evidence"])
 
     with tab_exp:
-        st.subheader("Idée de recherche révisée")
-        st.success(impr.get("improved_idea") or "Non générée.")
-
-        if impr.get("improved_research_questions"):
-            st.subheader("Nouvelles questions de recherche")
-            for q in impr["improved_research_questions"]:
-                st.markdown(f"- {q}")
-
-        st.divider()
-        st.subheader("Exporter le rapport")
         md_report = build_markdown_report(run)
+
+        st.subheader("📄 Rapport final structuré")
         col_dl1, col_dl2 = st.columns(2)
         with col_dl1:
             st.download_button(
-                "⬇️ Télécharger en Markdown (.md)",
+                "⬇️ Télécharger le rapport (.md)",
                 data=md_report,
                 file_name=f"slr_report_{run.get('run_id', 'export')}.md",
                 mime="text/markdown",
                 width="stretch",
+                type="primary",
             )
         with col_dl2:
             pdf_bytes = build_pdf_bytes(md_report)
             if pdf_bytes:
                 st.download_button(
-                    "⬇️ Télécharger en PDF (.pdf)",
+                    "⬇️ Télécharger le rapport (.pdf)",
                     data=pdf_bytes,
                     file_name=f"slr_report_{run.get('run_id', 'export')}.pdf",
                     mime="application/pdf",
                     width="stretch",
                 )
             else:
-                st.caption("Export PDF actif automatiquement dès que `pymupdf` est installé.")
+                st.caption("Export PDF disponible automatiquement si `pymupdf` est installé.")
 
-        with st.expander("Aperçu du rapport Markdown"):
+        st.divider()
+
+        idea_profile = run.get("idea_profile") or {}
+        search = run.get("search_results") or {}
+        comp = run.get("comparison_results") or {}
+        gaps = (run.get("research_gaps") or {}).get("research_gaps") or []
+        items = impr.get("improvements") or []
+
+        with st.container(border=True):
+            st.markdown("### 1. Idée initiale")
+            st.info(run.get("research_idea") or idea_profile.get("problem") or "Non renseignée.")
+            if idea_profile.get("objectives"):
+                st.markdown("**Objectifs :** " + " · ".join(idea_profile["objectives"]))
+            if idea_profile.get("methods"):
+                st.markdown("**Méthodes :** " + " · ".join(idea_profile["methods"]))
+
+        with st.container(border=True):
+            st.markdown("### 2. Recherches similaires existantes")
+            selected_p = search.get("selected_papers") or []
+            st.caption(f"{len(selected_p)} article(s) retenu(s) dans le corpus.")
+            for p in selected_p[:10]:
+                st.markdown(f"- **[{p.get('paper_id')}]** {p.get('title')} ({p.get('year') or 'n/a'})")
+            if comp.get("similarities"):
+                st.markdown("**Similarités clés :**")
+                for s in comp["similarities"]:
+                    st.markdown(f"- {s}")
+
+        with st.container(border=True):
+            st.markdown("### 3. Lacunes identifiées")
+            if not gaps:
+                st.caption("Aucune lacune détectée.")
+            for i, g in enumerate(gaps, 1):
+                st.markdown(
+                    f"**Lacune {i}** "
+                    + badge_html(g.get("type", "gap"), "info")
+                    + badge_html(f"confiance : {g.get('confidence', 'low')}", g.get("confidence", "low"))
+                    + f" — {g.get('description', '')}",
+                    unsafe_allow_html=True,
+                )
+
+        with st.container(border=True):
+            st.markdown("### 4. Nouveauté dans l'idée")
+            novelty_items = (comp.get("potentially_distinct_elements") or []) + (comp.get("differences") or [])
+            if novelty_items:
+                for n in dict.fromkeys(novelty_items):
+                    st.markdown(f"- {n}")
+            if review.get("novelty_risks"):
+                st.markdown("**Points de vigilance sur la nouveauté :**")
+                for nr in review["novelty_risks"]:
+                    st.markdown(f"- {nr}")
+
+        with st.container(border=True):
+            st.markdown("### 5. Suggestions d'amélioration")
+            for item in items:
+                status = decisions.get(str(item.get("rank")), "pending")
+                st.markdown(
+                    f"**#{item.get('rank')} · {item.get('title')}** "
+                    + badge_html(status.upper(), status)
+                    + badge_html(f"Score {item.get('score')}", "info"),
+                    unsafe_allow_html=True,
+                )
+                st.caption(item.get("description", ""))
+
+        with st.container(border=True):
+            st.markdown("### 6. Résumé final")
+            c1, c2, c3 = st.columns(3)
+            c1.metric("Articles retenus", len(search.get("selected_papers") or []))
+            c2.metric("Lacunes", len(gaps))
+            c3.metric("Faisabilité", (review.get("feasibility_level") or "n/a").upper())
+            st.markdown("**Idée révisée :**")
+            st.success(impr.get("improved_idea") or "Non générée.")
+            if impr.get("improved_research_questions"):
+                st.markdown("**Nouvelles questions de recherche :**")
+                for q in impr["improved_research_questions"]:
+                    st.markdown(f"- {q}")
+
+        with st.expander("Voir le rapport complet en Markdown brut"):
             st.markdown(md_report)
