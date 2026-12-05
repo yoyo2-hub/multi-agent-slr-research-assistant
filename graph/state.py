@@ -18,3 +18,7 @@ class ResearchState(TypedDict, total=False):
     critical_review: dict   # Agent 6 : critique de l'idee
     improvements: dict      # Agent 7 : ameliorations proposees
     final_report: dict      # rapport final
+
+    # Champs de controle du workflow (etape 6.4 : boucles de verification)
+    verification_loops: int     # nombre de boucles deja effectuees depuis l'Agent 6
+    verification_queries: list  # requetes demandees par l'Agent 6 pour completer la recherche
