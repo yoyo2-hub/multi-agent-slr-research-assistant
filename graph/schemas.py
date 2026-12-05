@@ -118,3 +118,54 @@ class CriticalReview(ReviewDraft):
     """Résultat final : le brouillon, enrichi par les contrôles du code."""
     needs_more_evidence: bool = False
     notes: list[str] = Field(default_factory=list)
+
+Level = Literal["low", "medium", "high"]
+
+
+class ImprovementDraft(BaseModel):
+    """Une piste telle que le LLM la propose : il cite des identifiants, jamais des preuves."""
+    title: str
+    description: str
+    addresses: list[str] = Field(
+        default_factory=list,
+        description="IDs of the gaps (G1, G2...) and review points (R1, R2...) this improvement "
+                    "addresses. Only IDs that appear in the input.",
+    )
+    justification: str
+    expected_contribution: str
+    feasibility_level: Level
+    novelty_potential: Level
+    testability_level: Level
+    evaluation_plan: str
+
+
+class ImprovementsDraft(BaseModel):
+    improvements: list[ImprovementDraft] = Field(default_factory=list)
+    improved_idea: str = ""
+    improved_research_questions: list[str] = Field(default_factory=list)
+
+
+class Improvement(BaseModel):
+    """Piste finale : sources, preuves, pertinence et rang sont calculés par le code."""
+    title: str
+    description: str
+    justification: str
+    expected_contribution: str
+    evaluation_plan: str
+    addresses: list[str] = Field(default_factory=list)
+    supporting_papers: list[str] = Field(default_factory=list)
+    evidence: list[Evidence] = Field(default_factory=list)
+    grounding: Literal["evidence", "reviewer_only"] = "reviewer_only"
+    relevance: Level = "low"
+    feasibility: Level = "medium"
+    novelty_potential: Level = "medium"
+    testability: Level = "medium"
+    score: int = 0
+    rank: int = 0
+
+
+class ImprovementResult(BaseModel):
+    improvements: list[Improvement] = Field(default_factory=list)
+    improved_idea: str = ""
+    improved_research_questions: list[str] = Field(default_factory=list)
+    notes: list[str] = Field(default_factory=list)
