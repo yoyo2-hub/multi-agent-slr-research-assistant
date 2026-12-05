@@ -68,3 +68,17 @@ GAPS = {
     ],
     "notes": [],
 }
+
+REVIEW = {
+    "strengths": ["Addresses a limitation of [P1] by modeling sensor dependencies."],
+    "weaknesses": ["Reliance on unverified industrial data limits reproducibility. (reviewer judgment)"],
+    "methodological_issues": ["Graph construction strategy is unspecified. (reviewer judgment)"],
+    "novelty_risks": ["Contrastive learning for anomaly detection is already used in [P1]."],
+    "feasibility_level": "medium",
+    "feasibility": "Builds on established techniques, but industrial data availability is not confirmed. (reviewer judgment)",
+    "missing_evidence": ["Availability of industrial sensor data with few labels. (reviewer judgment)"],
+    "recommendations": ["Compare against a channel-independent baseline. (reviewer judgment)"],
+    "verification_requests": [],
+    "needs_more_evidence": True,
+    "notes": [],
+}
